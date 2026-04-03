@@ -1,0 +1,372 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import '@rainbow-me/rainbowkit/styles.css';
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-poppins);
+  --font-mono: var(--font-geist-mono);
+  --font-prata: var(--font-prata);
+  --font-poppins: var(--font-poppins);
+  --font-shadows-into-light: var(--font-shadows-into-light);
+  --font-bricolage: var(--font-bricolage-grotesque);
+  --font-jetbrains: var(--font-jetbrains-mono);
+  --font-ibm-plex: var(--font-ibm-plex-mono);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  
+  /* Custom semantic colors */
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-text-muted: var(--text-muted);
+  --color-border-primary: var(--border-primary);
+  --color-border-secondary: var(--border-secondary);
+  --color-border-light: var(--border-light);
+  --color-bg-hover-dark: var(--bg-hover-dark);
+  
+  /* Surface colors for cards/sections with colored backgrounds */
+  --color-surface-primary: var(--surface-primary);
+  --color-surface-secondary: var(--surface-secondary);
+  --color-surface-accent: var(--surface-accent);
+  --color-surface-highlight: var(--surface-highlight);
+  --color-surface-muted: var(--surface-muted);
+  
+  /* Highlight color (Pink Lace) for special emphasis */
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  
+  /* Brand accent orange */
+  --color-brand-orange: var(--brand-orange);
+  
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+:root {
+  --radius: 0.625rem;
+  
+  /* ==============================================
+     CUSTOM THEME COLORS
+     - Sidebar: #FFFFFF (White)
+     - Background: #F4F4F4 (Light Gray)
+     - Borders: #C0C0C0 (Silver)
+     - Text Primary: #000000 (Black)
+     - Text Secondary: #747474 (Medium Gray)
+     ============================================== */
+
+  /* Background & Surfaces */
+  --background: #F4F4F4;                         /* Light gray page background */
+  --foreground: #000000;                         /* Black text - USE: text-foreground */
+  
+  /* Card - White for elevated surfaces */
+  --card: #FFFFFF;                               /* White cards - USE: bg-card */
+  --card-foreground: #000000;                    /* Black text */
+  
+  /* Popover - White for dropdowns/menus */
+  --popover: #FFFFFF;                            /* White */
+  --popover-foreground: #000000;                 /* Black text */
+  
+  /* Primary - Text Primary (Black) */
+  --primary: #000000;                            /* Black - USE: text-primary, bg-primary */
+  --primary-foreground: #FFFFFF;                 /* White text on black */
+  
+  /* Secondary - Text Secondary (Medium Gray) */
+  --secondary: #747474;                          /* Medium gray - USE: text-secondary, bg-secondary */
+  --secondary-foreground: #FFFFFF;               /* White text on gray */
+  
+  /* Muted - Light Gray backgrounds */
+  --muted: #F4F4F4;                              /* Light gray - USE: bg-muted */
+  --muted-foreground: #747474;                   /* Medium gray text - USE: text-muted-foreground */
+  
+  /* Accent - Sidebar/White surfaces */
+  --accent: #5F615E;                             /* White - USE: bg-accent */
+  --accent-foreground: #D6D3D2;                  /* Black text - USE: text-accent-foreground */
+  
+  /* Highlight - Special emphasis */
+  --highlight: #FAFAFA03;                          /* White highlight */
+  --highlight-foreground: #B8B3B0;               /* Black text */
+  
+  /* Destructive */
+  --destructive: #DC2626;                        /* Red for errors/delete */
+  
+  /* Borders & Inputs */
+  --border: #C0C0C0;                             /* Silver border */
+  --input: #FFFFFF;                              /* White input background */
+  --ring: #C0C0C0;                               /* Silver focus ring */
+  
+  /* Chart Colors - Harmonious palette */
+  --chart-1: #000000;                            /* Black */
+  --chart-2: #747474;                            /* Medium gray */
+  --chart-3: #C0C0C0;                            /* Silver */
+  --chart-4: #F4F4F4;                            /* Light gray */
+  --chart-5: #FFFFFF;                            /* White */
+  
+  /* Sidebar - White navigation */
+  --sidebar: #FFFFFF;                            /* White background - USE: bg-sidebar */
+  --sidebar-foreground: #000000;                 /* Black text - USE: text-sidebar-foreground */
+  --sidebar-primary: #F4F4F4;                    /* Light gray for active items */
+  --sidebar-primary-foreground: #000000;         /* Black text on active */
+  --sidebar-accent: #F4F4F4;                     /* Light gray for hover */
+  --sidebar-accent-foreground: #000000;          /* Black text */
+  --sidebar-border: #C0C0C0;                     /* Silver border - USE: border-sidebar-border */
+  --sidebar-ring: #C0C0C0;                       /* Silver focus ring */
+
+  /* ==============================================
+     CUSTOM SEMANTIC TOKENS
+     ============================================== */
+  
+  /* Text hierarchy */
+  --text-primary: #000000;                       /* Black - headings */
+  --text-secondary: #747474;                     /* Medium gray - body text */
+  --text-tertiary: #747474;                      /* Medium gray - labels, captions */
+  --text-muted: #747474;                         /* Medium gray - placeholders, hints */
+  
+  /* Border variants */
+  --border-primary: #C0C0C0;                     /* Silver border */
+  --border-secondary: #C0C0C0;                   /* Silver border */
+  --border-light: #C0C0C0;                       /* Silver border */
+  
+  /* Hover & State */
+  --bg-hover-dark: #F4F4F4;                      /* Light gray for hover */
+  
+  /* Surface colors for colored card backgrounds */
+  --surface-primary: #FFFFFF;                    /* White - feature cards */
+  --surface-secondary: #F4F4F4;                  /* Light gray - secondary cards */
+  --surface-accent: #F4F4F4;                     /* Light gray - accent cards */
+  --surface-highlight: #FFFFFF;                  /* White highlight cards */
+  --surface-muted: #F4F4F4;                      /* Light gray - subtle bg */
+  
+  /* Brand Accent Orange */
+  --brand-orange: #FF6C2C;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    @apply font-sans antialiased min-h-screen;
+  }
+  
+  /* Custom scrollbar styles for the entire application */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #C0C0C0 transparent;
+  }
+  
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  
+  *::-webkit-scrollbar-thumb {
+    background: #C0C0C0;
+    border-radius: 4px;
+    transition: background 0.2s ease;
+  }
+  
+  *::-webkit-scrollbar-thumb:hover {
+    background: #747474;  /* Darker gray on hover */
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  
+  .line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+  
+  .line-clamp-3 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+  }
+  
+  .line-clamp-none {
+    overflow: visible;
+    display: block;
+    -webkit-box-orient: initial;
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+  }
+}
+
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 20s linear infinite;
+}
+
+/* Solana Wallet Adapter Theme Integration - Monochrome */
+.wallet-adapter-modal-wrapper {
+  background: rgba(0, 0, 0, 0.4) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+.wallet-adapter-modal {
+  background: #FFFFFF !important;
+  border: 1px solid #C0C0C0 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+  overflow: hidden !important;
+}
+
+/* Force all inner containers to transparent background */
+.wallet-adapter-modal * {
+  background: transparent !important;
+}
+
+/* Restore hover states with subtle backgrounds */
+.wallet-adapter-modal-list .wallet-adapter-button:hover {
+  background: #F4F4F4 !important;
+}
+
+.wallet-adapter-modal-button-close:hover {
+  background: #F4F4F4 !important;
+}
+
+.wallet-adapter-modal-title {
+  color: #000000 !important;
+  font-weight: 600 !important;
+  font-size: 1.125rem !important;
+}
+
+/* Close button with subtle background */
+.wallet-adapter-modal-button-close {
+  background: #F4F4F4 !important;
+  color: #000000 !important;
+  border-radius: 50% !important;
+  transition: background 0.15s ease !important;
+}
+
+.wallet-adapter-modal-button-close:hover {
+  background: #C0C0C0 !important;
+}
+
+.wallet-adapter-modal-button-close svg {
+  fill: #000000 !important;
+}
+
+/* Wallet list area */
+.wallet-adapter-modal-list {
+  background: #FFFFFF !important;
+  margin: 0 !important;
+}
+
+/* Individual wallet buttons in modal */
+.wallet-adapter-modal-list .wallet-adapter-button {
+  background: #FFFFFF !important;
+  border: 1px solid #C0C0C0 !important;
+  border-radius: 10px !important;
+  color: #000000 !important;
+  transition: all 0.15s ease !important;
+  margin: 4px 0 !important;
+}
+
+.wallet-adapter-modal-list .wallet-adapter-button:hover {
+  border-color: #747474 !important;
+  background: #F4F4F4 !important;
+}
+
+/* More options / Collapse button */
+.wallet-adapter-modal-collapse-button,
+.wallet-adapter-modal .wallet-adapter-collapse-button,
+.wallet-adapter-modal-list-more {
+  background: #F4F4F4 !important;
+  color: #000000 !important;
+  border: none !important;
+  padding: 12px !important;
+  border-radius: 8px !important;
+  margin-top: 8px !important;
+  transition: all 0.15s ease !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  font-weight: 500 !important;
+}
+
+.wallet-adapter-modal-collapse-button:hover,
+.wallet-adapter-modal .wallet-adapter-collapse-button:hover,
+.wallet-adapter-modal-list-more:hover {
+  background: #C0C0C0 !important;
+}
+
+/* Primary wallet button (Connect Wallet) */
+.wallet-adapter-button {
+  background: #000000 !important;
+  color: #FFFFFF !important;
+  border-radius: var(--radius) !important;
+  transition: all 0.15s ease !important;
+  font-weight: 500 !important;
+}
+
+.wallet-adapter-button:not([disabled]):hover {
+  background: #747474 !important;
+}
+
+/* Dropdown menu */
+.wallet-adapter-dropdown {
+  background: #FFFFFF !important;
+  border: 1px solid #C0C0C0 !important;
+  border-radius: var(--radius) !important;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15) !important;
+}
+
+.wallet-adapter-dropdown-list-item {
+  color: #000000 !important;
+  transition: background 0.15s ease !important;
+}
+
+.wallet-adapter-dropdown-list-item:hover {
+  background: #F4F4F4 !important;
+}

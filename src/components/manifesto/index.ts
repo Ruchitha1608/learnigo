@@ -1,0 +1,1 @@
+export { ManifestoContent } from "./ManifestoContent";

@@ -1,0 +1,92 @@
+# Dependencies
+node_modules
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+.pnpm-store
+
+# Build outputs
+.next
+out
+dist
+build
+
+# Environment files
+.env*.local
+.env.development
+.env.test
+
+# Testing
+coverage
+.nyc_output
+*.test.ts
+*.test.tsx
+*.spec.ts
+*.spec.tsx
+__tests__
+__mocks__
+
+# IDE and editor files
+.vscode
+.idea
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Git
+.git
+.gitignore
+.gitattributes
+
+# Documentation
+README.md
+CHANGELOG.md
+LICENSE
+*.md
+docs
+
+# CI/CD
+.github
+.gitlab-ci.yml
+.travis.yml
+.circleci
+
+# Docker
+Dockerfile*
+docker-compose*.yml
+.dockerignore
+
+# Misc
+.eslintcache
+.prettier*
+tsconfig.tsbuildinfo
+
+# Additional size optimizations
+*.log
+.cache
+.turbo
+.vercel
+*.map
+.git
+.github
+.husky
+.vscode-test
+*.test.*
+*.spec.*
+test/
+tests/
+__tests__/
+coverage/
+.nyc_output/
+.env.local
+.env.*.local
+.env.development
+.env.test
+
+# Image and media files (if not needed in production)
+# Uncomment the following if you don't need these in production
+# *.psd
+# *.sketch
+# *.fig
